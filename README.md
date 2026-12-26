@@ -1,0 +1,32 @@
+# Typin website
+
+The website of [Typin 注音](https://github.com/typin-ime/typin), a Zhuyin input method for Windows. Plain HTML, CSS and a little JavaScript: no framework, no packages, no trackers, and nothing loaded from other sites.
+
+## Build
+
+Needs Node.js 22 or later.
+
+```sh
+node build.mjs
+```
+
+The site is written to `dist/`, which can be served by any static host. Links between pages are relative; the public address in `site.json` is used for canonical links, the sitemap and structured data.
+
+## Where things are
+
+| Path | Content |
+|---|---|
+| `site.json` | Public address, version, download link, date of the last change |
+| `src/home.mjs` | Home page |
+| `src/pages.mjs` | Guide, FAQ, changelog, 404 and `llms.txt` |
+| `src/faq.mjs` | Questions and answers, used by the pages, the structured data and `llms.txt` |
+| `src/changelog.mjs` | Release notes in Chinese |
+| `src/parts.mjs` | Header, footer and page metadata |
+| `src/style.css`, `src/site.js` | Style and behaviour |
+| `public/` | Files copied as they are |
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to change text, pictures and the font.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). The font in `public/fonts/` is Noto Sans TC under the [SIL Open Font License](public/fonts/OFL.txt).
