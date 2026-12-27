@@ -11,7 +11,7 @@ const windows = '<svg width="17" height="17" viewBox="0 0 17 17" fill="currentCo
 // 手機裝不了 Typin，改成把連結傳到電腦（site.js 換掉）。沒有 JavaScript 時是一般的下載連結。
 export const download = () => `<a class="dl" href="${site.download}">${windows}<span>下載 Windows 版</span></a>`;
 
-const links = (root) => `<a href="${root}guide/">使用說明</a><a href="${root}faq/">常見問題</a><a href="${root}changelog/">更新日誌</a><a class="gh" href="${site.repo}">${github}GitHub</a>`;
+const links = (root) => `<a href="${root}packs/">詞庫市集</a><a href="${root}guide/">使用說明</a><a href="${root}faq/">常見問題</a><a href="${root}changelog/">更新日誌</a><a class="gh" href="${site.repo}">${github}GitHub</a>`;
 const current = (html, root, path) => (path ? html.replace(`href="${root}${path}"`, `href="${root}${path}" aria-current="page"`) : html);
 
 export function page({ path, title, description, body, data = [] }) {

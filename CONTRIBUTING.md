@@ -9,6 +9,17 @@ Pages are in Traditional Chinese as used in Taiwan. Commits, pull requests and t
 - Give measured numbers with their conditions. Do not claim to be the best, and do not run down other input methods.
 - Set `updated` in `site.json` when a page changes.
 
+## Phrase packs
+
+The pack page shows what is in typin-data. After a list is merged there, copy it and build again:
+
+```sh
+node tools/update-packs.mjs path/to/typin-data
+node build.mjs
+```
+
+The tool stops when a list breaks the [format](https://github.com/typin-ime/typin-data/blob/main/community/README.md). A new name can need new characters in the [font](#font).
+
 ## Pictures
 
 Candidate windows, settings and installer pictures come from the real program, never drawings. Save them as lossless WebP with a text alternative that says what can be read in them.

@@ -1,4 +1,5 @@
-import { site, page, download, details, plain } from './parts.mjs';
+import { readFileSync } from 'node:fs';
+import { site, page, download, details, plain, esc } from './parts.mjs';
 import { faq } from './faq.mjs';
 import { releases } from './changelog.mjs';
 
@@ -19,6 +20,19 @@ const pictures = {
   uac: drawn('使用者帳戶控制，按「是」', `<div class="os uac"><header>使用者帳戶控制<b>您要允許這個應用程式<br>變更您的裝置嗎？</b></header><div class="file">${face}<span>${setup}<small>發行者：不明</small></span></div><em><s class="hit">是</s><s>否</s></em></div>`),
   pick: drawn('按 Win 和空白鍵，在清單裡選「Typin 注音」', `<div class="caps2"><kbd>Win</kbd><kbd>空白鍵</kbd></div><div class="os langs"><span>微軟注音</span><span class="hit">Typin 注音</span></div>`),
 };
+
+// 詞庫的內容來自 typin-data，用 tools/update-packs.mjs 更新。
+const packs = JSON.parse(readFileSync(new URL('./packs.json', import.meta.url), 'utf8'));
+const pack = (p) => `<li><div><h3>${esc(p.name)}</h3><small>${p.words.toLocaleString('en-US')} 個詞${p.parts > 1 ? `，${p.parts} 個小詞庫` : ''}</small></div><ul class="words" aria-label="裡面的詞">${p.shown.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${p.file ? `<a class="btn" href="${p.file}" download="${esc(p.name)}.txt" aria-label="下載${esc(p.name)}">下載</a>` : ''}</li>`;
+export const packsPage = page({
+  path: 'packs/',
+  title: '詞庫市集：免費注音詞庫下載｜Typin 注音輸入法',
+  description: `免費下載大家做的注音詞庫：${packs.community.map((p) => p.name).join('、')}。也可以分享自己的詞庫，或許願想要的主題。`,
+  body: `<div class="w market"><h1>詞庫市集</h1>
+<section><h2>內建</h2><ul class="packs">${packs.official.map(pack).join('\n')}</ul></section>
+<section><h2>大家做的</h2><p>下載後，到「Typin 設定」›「詞庫」按「選擇檔案」。</p><ul class="packs">${packs.community.map(pack).join('\n')}</ul></section>
+<div class="join"><section><h2>分享你的詞庫</h2><a class="btn" href="${site.data}/blob/main/community/README.md">看怎麼做</a></section><section><h2>找不到想要的？</h2><a class="btn" href="${site.data}/issues/new?template=3-wish.yml">去許願</a></section></div></div>`,
+});
 
 export const guide = page({
   path: 'guide/',
@@ -98,6 +112,7 @@ export const llms = `# Typin 注音 (Typin Zhuyin)
 ## Pages
 
 - [首頁](${site.url}/): features with examples
+- [詞庫市集](${site.url}/packs/): built-in phrase packs, and lists made by users to download
 - [使用說明](${site.url}/guide/): install, keys, update, remove
 - [常見問題](${site.url}/faq/): character choice, privacy, warnings, limits
 - [更新日誌](${site.url}/changelog/): changes in each version

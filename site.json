@@ -4,5 +4,6 @@
   "softwareVersion": "0.1.0-beta",
   "download": "https://github.com/typin-ime/typin/releases",
   "repo": "https://github.com/typin-ime/typin",
+  "data": "https://github.com/typin-ime/typin-data",
   "updated": "2026-12-27"
 }
