@@ -7,20 +7,39 @@ const k = (...a) => a.map((x) => `<kbd>${x}</kbd>`).join(' ');
 const shell = (title, toc, body) => `<div class="w doc"><h1>${title}</h1><nav class="toc" aria-label="這一頁">${toc.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav><div class="body">${body}</div></div>`;
 const step = (id, title, text, picture) => `<li id="${id}"><div class="say"><h3>${title}</h3><p>${text}</p></div>${picture}</li>`;
 const img = (name, w, h, alt, cls = '') => `<img class="${cls}" src="../img/${name}.webp" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">`;
-const crop = (name, alt) => `<div class="stage crop">${img(name, 780, 500, alt)}</div>`;
 const rows = (list) => `<dl class="hot">${list.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
 const group = (title, list, picture) => `<div class="group"><div><h3>${title}</h3>${rows(list)}</div><div class="stage">${picture}</div></div>`;
 
-// Windows 自己的對話框拍不進來，照樣子畫；黃框是要按的地方。
-const drawn = (alt, html) => `<div class="stage" role="img" aria-label="示意圖：${alt}">${html}</div>`;
-const setup = `TypinSetup-${site.softwareVersion.split('-')[0]}.exe`;
-const face = '<svg viewBox="0 0 256 256" width="34" height="34"><rect width="256" height="256" rx="64" fill="#ffc53d"/><path fill="none" stroke="#2b2118" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" d="M48 124 80 96M176 96 208 124M98 142 128 170 158 142"/></svg>';
+// Windows 與 Edge 自己的視窗拍不進來，照真的樣子和文字畫。site.js 讓游標依序按下 data-press 的地方；
+// data-from 是第幾下之後才出現，data-until 是第幾下之後就消失。沒有 JavaScript 時停在最後一格。
+const demo = (alt, html) => `<div class="stage demo"><div class="scene" role="img" aria-label="示意圖：${alt}">${html}<svg class="cursor" viewBox="0 0 24 24" width="26" height="26"><path d="M5 2.5v17l4.4-4.2 2.8 6.3 3-1.3-2.8-6.2h5.3z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div>`;
+const version = site.softwareVersion.split('-')[0];
+const setup = `TypinSetup-${version}.exe`;
+const face = (size) => `<svg viewBox="0 0 256 256" width="${size}" height="${size}"><rect width="256" height="256" rx="64" fill="#ffc53d"/><path fill="none" stroke="#2b2118" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" d="M48 124 80 96M176 96 208 124M98 142 128 170 158 142"/></svg>`;
+const line = (d, size = 15) => `<svg viewBox="0 0 16 16" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const icon = {
+  x: line('M3.5 3.5l9 9M12.5 3.5l-9 9'),
+  more: '<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><circle cx="3" cy="8" r="1.1"/><circle cx="8" cy="8" r="1.1"/><circle cx="13" cy="8" r="1.1"/></svg>',
+  folder: line('M2 4.5a1 1 0 0 1 1-1h3.2l1.5 1.7H13a1 1 0 0 1 1 1v5.3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z'),
+  search: line('M7 11.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM10.3 10.3 14 14'),
+  shield: line('M8 1.8c1.6 1.2 3.4 1.7 5.2 1.8v4.2c0 3-2.1 5.2-5.2 6.4-3.1-1.2-5.2-3.4-5.2-6.4V3.6C4.6 3.5 6.4 3 8 1.8zM8 5v3.8M8 11v.1', 16),
+  bin: line('M2.5 4h11M6.5 4V2.5h3V4M4 4l.7 9.5h6.6L12 4M6.7 6.5v4.5M9.3 6.5v4.5'),
+  down: line('M4 6.5l4 4 4-4', 11),
+  next: line('M6 3.5 10.5 8 6 12.5', 13),
+  windows: '<svg viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M1 1h6.5v6.5H1zM8.5 1H15v6.5H8.5zM1 8.5h6.5V15H1zM8.5 8.5H15V15H8.5z"/></svg>',
+};
+const shot = (name, alt, press = '') => demo(alt, `<div class="photo"><img src="../img/${name}.webp" width="780" height="500" alt="" loading="lazy" decoding="async">${press && `<i data-press="1" style="left:${press[0]}%;top:${press[1]}%"></i>`}</div>`);
+const warning = 'Microsoft Defender SmartScreen';
 const pictures = {
-  keep: drawn('瀏覽器的下載清單，選單裡選「保留」', `<div class="os dlist"><b>下載</b><div class="file">${face}<span>${setup}<small>這個檔案不常下載</small></span><i>⋯</i></div><div class="os drop"><span>刪除</span><span class="hit">保留</span></div></div>`),
-  smart: drawn('「Windows 已保護您的電腦」，先按「其他資訊」，再按「仍要執行」', `<div class="os blue"><b>Windows 已保護<br>您的電腦</b><u class="hit">其他資訊</u><em><s>不要執行</s></em></div><div class="os blue"><b>Windows 已保護<br>您的電腦</b><small>發行者：不明</small><em><s class="hit">仍要執行</s><s>不要執行</s></em></div>`),
-  uac: drawn('使用者帳戶控制，按「是」', `<div class="os uac"><header>使用者帳戶控制<b>您要允許這個應用程式<br>變更您的裝置嗎？</b></header><div class="file">${face}<span>${setup}<small>發行者：不明</small></span></div><em><s class="hit">是</s><s>否</s></em></div>`),
-  apps: drawn('已安裝的應用程式，「Typin」的選單裡選「解除安裝」', `<div class="os dlist"><b>已安裝的應用程式</b><div class="file">${face}<span>Typin</span><i>⋯</i></div><div class="os drop"><span class="hit">解除安裝</span></div></div>`),
-  pick: drawn('按 Win 和空白鍵，在清單裡選「Typin」', `<div class="caps2"><kbd>Win</kbd><kbd>空白鍵</kbd></div><div class="os langs"><span>微軟注音</span><span class="hit">Typin</span></div>`),
+  keep: demo('Edge 的下載清單，按「⋯」選「保留」，再按「刪除」旁的箭頭選「仍要保留」', `<div class="os edge"><div data-until="2"><header><b>下載</b>${icon.folder}${icon.search}${icon.more}</header><div class="row"><span>${icon.shield}</span><p>${setup} 不常下載。開啟前，請確定您信任 ${setup}。</p>${icon.bin}<div class="dots"><i data-press="1">${icon.more}</i><div class="list" data-from="1"><span>${icon.bin}刪除</span><span data-press="2"><i></i>保留</span></div></div></div></div>
+<div class="ask" data-from="2"><i class="x">${icon.x}</i><b>開啟之前，請確定您信任 ${setup}</b><p>${warning} 無法驗證此檔案是否安全，因為它不是常用下載項目。</p><em><s>取消</s><s class="del">刪除<i data-press="3">${icon.down}</i></s></em><div class="list" data-from="3"><span data-press="4">仍要保留</span></div></div></div>`),
+  smart: demo('「Windows 已保護您的電腦」，先按「其他資訊」，再按「仍要執行」', `<div class="os blue"><i class="x">${icon.x}</i><b>Windows 已保護您的電腦</b><p>${warning} 已防止某個無法辨識的應用程式啟動。執行此應用程式可能會讓您的電腦暴露在風險中。</p><div><u data-press="1" data-until="1">其他資訊</u><p data-from="1">應用程式: ${setup}<br>發行者: 不明的發行者</p></div><em><s data-press="2" data-from="1">仍要執行</s><s>不要執行</s></em></div>`),
+  packs: shot('install-packs', '安裝畫面：選擇主題詞庫，按「安裝」', [94.6, 93.6]),
+  uac: demo('使用者帳戶控制，按「是」', `<div class="os uac"><i class="x">${icon.x}</i><header>使用者帳戶控制<b>您是否要允許這個來自未知發行者的 App 變更您的裝置?</b></header><div><strong>${setup}</strong><p>發行者: 未知<br>檔案來源: 此電腦上的硬碟</p></div><em><s data-press="1">是</s><s class="no">否</s></em></div>`),
+  done: shot('install-done', '安裝畫面：裝好了，按「重新啟動」', [79.2, 62.4]),
+  pick: demo('按 Win 和空白鍵，切到「Typin」', `<div class="os langs"><header>鍵盤配置<span data-press="1" data-key><kbd>${icon.windows}</kbd>+<kbd>空格鍵</kbd></span></header><div><i>ㄅ</i><p>繁體中文 (台灣)<small>微軟注音</small></p></div><div><i>${face(22)}</i><p>繁體中文 (台灣)<small>Typin</small></p></div><footer>更多鍵盤設定</footer></div>`),
+  apps: demo('已安裝的應用程式，按「Typin」右邊的「⋯」，選「解除安裝」', `<div class="os apps"><b><span>應用程式</span><span>${icon.next}</span>已安裝的應用程式</b><div class="find">搜尋應用程式${icon.search}</div><div class="app">${face(30)}<p>Typin<small>${version}<i>|</i>The Typin contributors</small></p><div class="dots"><i data-press="1">${icon.more}</i><div class="list" data-from="1"><span class="off">修改</span><span data-press="2">解除安裝</span></div></div></div></div>`),
+  remove: shot('remove', '移除畫面：留著我的詞和設定，或刪除我的詞和設定'),
 };
 
 // 詞庫的內容來自 typin-data，用 tools/update-packs.mjs 更新。
@@ -43,11 +62,11 @@ export const guide = page({
   body: shell('使用說明', [['install', '安裝'], ['keys', '按鍵'], ['settings', '設定'], ['update', '更新'], ['remove', '移除']], `
 <section id="install"><h2>安裝</h2><div class="get">${download()}<small class="need">免費，適用 Windows 11（64 位元）</small></div>
 <ol class="steps">
-${step('step-1', '下載並打開', '瀏覽器說這個檔案不常下載時，選「保留」。', pictures.keep)}
+${step('step-1', '下載並打開', 'Edge 說這個檔案不常下載時，按「⋯」選「保留」，再按「刪除」旁的箭頭，選「仍要保留」。', pictures.keep)}
 ${step('step-2', 'Windows 跳出警告', '按「其他資訊」，再按「仍要執行」。Beta 還沒有程式碼簽章，所以 Windows 認不出是誰做的；這不代表找到病毒。', pictures.smart)}
-${step('step-3', '選功能和主題詞庫', '不確定就直接按下一步，之後都能改。', crop('install-packs', '安裝畫面：選擇主題詞庫，有動漫與遊戲、流行語、台灣地名與路名'))}
+${step('step-3', '選功能和主題詞庫', '不確定就直接按下一步，之後都能改。', pictures.packs)}
 ${step('step-4', '允許變更，按「是」', '輸入法要裝給整台電腦，所以需要系統管理員權限。', pictures.uac)}
-${step('step-5', '重新啟動電腦', '先存好手邊的東西，再按「重新啟動」。', crop('install-done', '安裝畫面：裝好了，可以選稍後或重新啟動'))}
+${step('step-5', '重新啟動電腦', '先存好手邊的東西，再按「重新啟動」。', pictures.done)}
 ${step('step-6', '切到 Typin，開始打字', `按 ${k('Win', '空白鍵')} 切換輸入法。`, pictures.pick)}
 </ol>
 <div class="faq"><details id="no-run"><summary>沒有「仍要執行」可以按</summary><p>你的電腦開著「智慧型應用程式控制」，它會擋下所有沒有簽章的程式。請等有簽章的版本，我們不建議為了 Typin 關掉它。</p></details>
@@ -73,7 +92,7 @@ ${group('送出以後', [[k('Win', '/'), '選起來，重新選字']], `<div cla
 <section id="update"><h2>更新</h2><p>下載新的安裝檔再裝一次，你的詞和設定都會留著。裝完重新啟動電腦，就會換成新版。</p></section>
 <section id="remove"><h2>移除</h2><ol class="steps">
 ${step('remove-1', '按「解除安裝」', '在 Windows「設定」›「應用程式」›「已安裝的應用程式」找到「Typin」。', pictures.apps)}
-${step('remove-2', '選要不要留下你的詞和設定', '留著的話，重新安裝就能接著用。刪掉就救不回來。', crop('remove', '移除畫面：留著我的詞和設定，或刪除我的詞和設定'))}
+${step('remove-2', '選要不要留下你的詞和設定', '留著的話，重新安裝就能接著用。刪掉就救不回來。', pictures.remove)}
 </ol></section>`),
 });
 
