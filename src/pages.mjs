@@ -5,8 +5,9 @@ import { releases } from './changelog.mjs';
 
 const k = (...a) => a.map((x) => `<kbd>${x}</kbd>`).join(' ');
 const shell = (title, toc, body) => `<div class="w doc"><h1>${title}</h1><nav class="toc" aria-label="這一頁">${toc.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav><div class="body">${body}</div></div>`;
-const step = (n, title, text, picture) => `<li id="step-${n}"><div class="say"><h3>${title}</h3><p>${text}</p></div>${picture}</li>`;
+const step = (id, title, text, picture) => `<li id="${id}"><div class="say"><h3>${title}</h3><p>${text}</p></div>${picture}</li>`;
 const img = (name, w, h, alt, cls = '') => `<img class="${cls}" src="../img/${name}.webp" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">`;
+const crop = (name, alt) => `<div class="stage crop">${img(name, 780, 500, alt)}</div>`;
 const rows = (list) => `<dl class="hot">${list.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
 const group = (title, list, picture) => `<div class="group"><div><h3>${title}</h3>${rows(list)}</div><div class="stage">${picture}</div></div>`;
 
@@ -18,6 +19,7 @@ const pictures = {
   keep: drawn('瀏覽器的下載清單，選單裡選「保留」', `<div class="os dlist"><b>下載</b><div class="file">${face}<span>${setup}<small>這個檔案不常下載</small></span><i>⋯</i></div><div class="os drop"><span>刪除</span><span class="hit">保留</span></div></div>`),
   smart: drawn('「Windows 已保護您的電腦」，先按「其他資訊」，再按「仍要執行」', `<div class="os blue"><b>Windows 已保護<br>您的電腦</b><u class="hit">其他資訊</u><em><s>不要執行</s></em></div><div class="os blue"><b>Windows 已保護<br>您的電腦</b><small>發行者：不明</small><em><s class="hit">仍要執行</s><s>不要執行</s></em></div>`),
   uac: drawn('使用者帳戶控制，按「是」', `<div class="os uac"><header>使用者帳戶控制<b>您要允許這個應用程式<br>變更您的裝置嗎？</b></header><div class="file">${face}<span>${setup}<small>發行者：不明</small></span></div><em><s class="hit">是</s><s>否</s></em></div>`),
+  apps: drawn('已安裝的應用程式，「Typin」的選單裡選「解除安裝」', `<div class="os dlist"><b>已安裝的應用程式</b><div class="file">${face}<span>Typin</span><i>⋯</i></div><div class="os drop"><span class="hit">解除安裝</span></div></div>`),
   pick: drawn('按 Win 和空白鍵，在清單裡選「Typin」', `<div class="caps2"><kbd>Win</kbd><kbd>空白鍵</kbd></div><div class="os langs"><span>微軟注音</span><span class="hit">Typin</span></div>`),
 };
 
@@ -41,11 +43,12 @@ export const guide = page({
   body: shell('使用說明', [['install', '安裝'], ['keys', '按鍵'], ['settings', '設定'], ['update', '更新'], ['remove', '移除']], `
 <section id="install"><h2>安裝</h2><div class="get">${download()}<small class="need">免費，適用 Windows 11（64 位元）</small></div>
 <ol class="steps">
-${step(1, '下載並打開', '瀏覽器說這個檔案不常下載時，選「保留」。', pictures.keep)}
-${step(2, 'Windows 跳出警告', '按「其他資訊」，再按「仍要執行」。Beta 還沒有程式碼簽章，所以 Windows 認不出是誰做的；這不代表找到病毒。', pictures.smart)}
-${step(3, '選功能和主題詞庫', '不確定就直接按下一步，之後都能改。', `<div class="stage crop">${img('install-3', 780, 500, '安裝畫面：選擇主題詞庫，有動漫與遊戲、台灣地名與路名、流行語')}</div>`)}
-${step(4, '允許變更，按「是」', '輸入法要裝給整台電腦，所以需要系統管理員權限。', pictures.uac)}
-${step(5, '切到 Typin，開始打字', `按 ${k('Win', '空白鍵')} 切換輸入法。`, pictures.pick)}
+${step('step-1', '下載並打開', '瀏覽器說這個檔案不常下載時，選「保留」。', pictures.keep)}
+${step('step-2', 'Windows 跳出警告', '按「其他資訊」，再按「仍要執行」。Beta 還沒有程式碼簽章，所以 Windows 認不出是誰做的；這不代表找到病毒。', pictures.smart)}
+${step('step-3', '選功能和主題詞庫', '不確定就直接按下一步，之後都能改。', crop('install-packs', '安裝畫面：選擇主題詞庫，有動漫與遊戲、流行語、台灣地名與路名'))}
+${step('step-4', '允許變更，按「是」', '輸入法要裝給整台電腦，所以需要系統管理員權限。', pictures.uac)}
+${step('step-5', '重新啟動電腦', '先存好手邊的東西，再按「重新啟動」。', crop('install-done', '安裝畫面：裝好了，可以選稍後或重新啟動'))}
+${step('step-6', '切到 Typin，開始打字', `按 ${k('Win', '空白鍵')} 切換輸入法。`, pictures.pick)}
 </ol>
 <div class="faq"><details id="no-run"><summary>沒有「仍要執行」可以按</summary><p>你的電腦開著「智慧型應用程式控制」，它會擋下所有沒有簽章的程式。請等有簽章的版本，我們不建議為了 Typin 關掉它。</p></details>
 <details id="checksum"><summary>想確認檔案沒被改過</summary><p>GitHub 的每個版本都列出安裝檔的 SHA-256。在下載的資料夾開啟 PowerShell，算出來的要一樣：</p><pre tabindex="0"><code>Get-FileHash .\\TypinSetup-*.exe</code></pre></details></div></section>
@@ -67,8 +70,11 @@ ${group('候選窗開著時', [
 ${group('送出以後', [[k('Win', '/'), '選起來，重新選字']], `<div class="line"><span class="sel">他</span>說會晚點到${img('again', 560, 40, '候選窗：他、她、它、牠、祂', 'cand')}</div>`)}
 </section>
 <section id="settings"><h2>設定</h2><p>在開始功能表找「Typin」。</p><picture><source media="(max-width:640px)" srcset="../img/settings-phone.webp" width="400" height="600">${img('settings', 1000, 640, 'Typin 的「輸入」頁', 'full')}</picture></section>
-<div class="pair"><section id="update"><h2>更新</h2><p>下載新的安裝檔再裝一次，你的詞和設定都會留著。已經開著的程式要關掉重開，才會用到新版。</p></section>
-<section id="remove"><h2>移除</h2><p>到「設定」›「應用程式」›「已安裝的應用程式」，找到「Typin」，按「解除安裝」。</p><p>你的詞和設定會留在 <code>%APPDATA%\\Typin</code>，不要了就把那個資料夾刪掉。</p></section></div>`),
+<section id="update"><h2>更新</h2><p>下載新的安裝檔再裝一次，你的詞和設定都會留著。裝完重新啟動電腦，就會換成新版。</p></section>
+<section id="remove"><h2>移除</h2><ol class="steps">
+${step('remove-1', '按「解除安裝」', '在 Windows「設定」›「應用程式」›「已安裝的應用程式」找到「Typin」。', pictures.apps)}
+${step('remove-2', '選要不要留下你的詞和設定', '留著的話，重新安裝就能接著用。刪掉就救不回來。', crop('remove', '移除畫面：留著我的詞和設定，或刪除我的詞和設定'))}
+</ol></section>`),
 });
 
 export const faqPage = page({
