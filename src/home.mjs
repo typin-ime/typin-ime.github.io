@@ -40,7 +40,7 @@ ${chat('週末要幹嘛', '4', from('小夏', '他把報告寄給教授的時候
 ${app('新郵件', `<div class="txt">您好，包裹請寄到<br><span class="seg cur">地址</span>${shot('phrase', 726, 40, 'Typin 的候選窗：打「地址」，第二個候選是臺北市信義區市府路 1 號')}<span>有問題請寫信到 hello@example.com</span></div>`)}</section>
 
 <section class="w sec split flip"><div class="text"><h2>學習紀錄，<br>由你決定留不留</h2><p>每一筆都看得到、刪得掉。</p></div>
-<picture><source media="(max-width:640px)" srcset="./img/learned-phone.webp" width="400" height="620"><img class="panel" src="./img/learned.webp" width="560" height="575" alt="Typin 設定的學習紀錄：列出外燴、佳穎、職涯三個詞的注音、強度與刪除按鈕，最下面可以忘記全部" loading="lazy" decoding="async"></picture></section>
+<picture><source media="(max-width:640px)" srcset="./img/learned-phone.webp" width="400" height="620"><img class="panel" src="./img/learned.webp" width="560" height="575" alt="Typin 的學習紀錄：列出外燴、佳穎、職涯三個詞的注音、強度與刪除按鈕，最下面可以忘記全部" loading="lazy" decoding="async"></picture></section>
 
 <section class="w sec split"><div class="text"><h2>鄰鍵容錯，<br>按歪了幫你猜</h2><p>不用刪掉重來。</p></div>
 <div class="win slip" role="img" aria-label="ㄙ按成隔壁的ㄖ，還是打出「笑死別騙」；ㄔ按成隔壁的ㄕ，還是打出「他又暈船了」">${keys(['ㄒ', 'ㄧ', 'ㄠ', 'ˋ'], ['ㄖ本來要按ㄙ', 'ˇ'], ['ㄅ', 'ㄧ', 'ㄝ', 'ˊ'], ['ㄆ', 'ㄧ', 'ㄢ', 'ˋ'])}<div class="type"><span class="seg">笑死別騙</span></div>${keys(['ㄊ', 'ㄚ'], ['ㄧ', 'ㄡ', 'ˋ'], ['ㄩ', 'ㄣ'], ['ㄕ本來要按ㄔ', 'ㄨ', 'ㄢ', 'ˊ'], ['ㄌ', 'ㄜ', '˙'])}<div class="type"><span class="seg">他又暈船了</span></div></div></section>
