@@ -31,7 +31,7 @@ export const packsPage = page({
   body: `<div class="w market"><h1>詞庫市集</h1>
 <section><h2>內建</h2><ul class="packs">${packs.official.map(pack).join('\n')}</ul></section>
 <section><h2>大家做的</h2><p>下載後，到「Typin 設定」›「詞庫」按「選擇檔案」。</p><ul class="packs">${packs.community.map(pack).join('\n')}</ul></section>
-<div class="join"><section><h2>分享你的詞庫</h2><a class="btn" href="${site.data}/blob/main/community/README.md">看怎麼做</a></section><section><h2>找不到想要的？</h2><a class="btn" href="${site.data}/issues/new?template=3-wish.yml">去許願</a></section></div></div>`,
+<div class="join"><section><h2>分享你的詞庫</h2><a class="btn" href="${site.data}/blob/main/community/README.zh-TW.md">看怎麼做</a></section><section><h2>找不到想要的？</h2><a class="btn" href="${site.data}/issues/new?template=3-wish.yml">去許願</a></section></div></div>`,
 });
 
 export const guide = page({
