@@ -30,7 +30,7 @@ export const packsPage = page({
   description: `免費下載大家做的注音詞庫：${packs.community.map((p) => p.name).join('、')}。也可以分享自己的詞庫，或許願想要的主題。`,
   body: `<div class="w market"><h1>詞庫市集</h1>
 <section><h2>內建</h2><ul class="packs">${packs.official.map(pack).join('\n')}</ul></section>
-<section><h2>大家做的</h2><p>下載後，到「Typin 設定」›「詞庫」按「選擇檔案」。</p><ul class="packs">${packs.community.map(pack).join('\n')}</ul></section>
+<section><h2>大家做的</h2><p>下載後，到「Typin」›「詞庫」按「選擇檔案」。</p><ul class="packs">${packs.community.map(pack).join('\n')}</ul></section>
 <div class="join"><section><h2>分享你的詞庫</h2><a class="btn" href="${site.data}/blob/main/community/README.zh-TW.md">看怎麼做</a></section><section><h2>找不到想要的？</h2><a class="btn" href="${site.data}/issues/new?template=3-wish.yml">去許願</a></section></div></div>`,
 });
 
@@ -66,7 +66,7 @@ ${group('候選窗開著時', [
   ], `<div class="line"><span class="seg cur">笑死</span>${img('emoji', 468, 78, '候選窗：「笑死」的表情', 'cand')}</div>`)}
 ${group('送出以後', [[k('Win', '/'), '選起來，重新選字']], `<div class="line"><span class="sel">他</span>說會晚點到${img('again', 560, 40, '候選窗：他、她、它、牠、祂', 'cand')}</div>`)}
 </section>
-<section id="settings"><h2>設定</h2><p>在開始功能表找「Typin 設定」。</p><picture><source media="(max-width:640px)" srcset="../img/settings-phone.webp" width="400" height="600">${img('settings', 1000, 640, 'Typin 設定的「輸入」頁', 'full')}</picture></section>
+<section id="settings"><h2>設定</h2><p>在開始功能表找「Typin」。</p><picture><source media="(max-width:640px)" srcset="../img/settings-phone.webp" width="400" height="600">${img('settings', 1000, 640, 'Typin 的「輸入」頁', 'full')}</picture></section>
 <div class="pair"><section id="update"><h2>更新</h2><p>下載新的安裝檔再裝一次，你的詞和設定都會留著。已經開著的程式要關掉重開，才會用到新版。</p></section>
 <section id="remove"><h2>移除</h2><p>到「設定」›「應用程式」›「已安裝的應用程式」，找到「Typin」，按「解除安裝」。</p><p>你的詞和設定會留在 <code>%APPDATA%\\Typin</code>，不要了就把那個資料夾刪掉。</p></section></div>`),
 });
