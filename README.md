@@ -12,6 +12,16 @@ node build.mjs
 
 The site is written to `dist/`, which can be served by any static host. Links between pages are relative; the public address in `site.json` is used for canonical links, the sitemap and structured data.
 
+## Publishing
+
+`.github/workflows/site.yml` builds every pull request. Each merge to `main` is published to <https://typin-ime.github.io> with GitHub Pages. To publish again without a change, run the workflow by hand from the Actions tab.
+
+The address needs three things:
+
+- The repository is named `typin-ime.github.io`.
+- The repository is public. While it is private, the workflow does nothing.
+- Settings → Pages → Source is set to "GitHub Actions".
+
 ## Where things are
 
 | Path | Content |
