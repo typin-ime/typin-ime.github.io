@@ -4,7 +4,7 @@ const phone = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator
 async function send(button) {
   const url = new URL(document.querySelector('.brand').href).href;
   try {
-    if (navigator.share) return await navigator.share({ title: 'Typin 注音', url });
+    if (navigator.share) return await navigator.share({ title: 'Typin', url });
     await navigator.clipboard.writeText(url);
     button.textContent = '已複製連結';
   } catch (e) {
@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
       b.addEventListener('click', () => send(b));
       a.replaceWith(b);
     }
-    for (const s of document.querySelectorAll('.need')) s.textContent = '免費，要在 Windows 11 電腦上安裝';
+    for (const s of document.querySelectorAll('.need')) s.textContent = '免費的注音輸入法，要在 Windows 11 電腦上安裝';
   }
 
   // 連到某一題時把它打開
