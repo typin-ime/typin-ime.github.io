@@ -18,7 +18,8 @@ The site is written to `dist/`, which can be served by any static host. Links be
 |---|---|
 | `site.json` | Public address, version, download link, date of the last change |
 | `src/home.mjs` | Home page |
-| `src/pages.mjs` | Guide, FAQ, changelog, 404 and `llms.txt` |
+| `src/pages.mjs` | Pack page, guide, FAQ, changelog, 404 and `llms.txt` |
+| `src/packs.json`, `public/packs/` | Pack page: copied from [typin-data](https://github.com/typin-ime/typin-data), never edited here |
 | `src/faq.mjs` | Questions and answers, used by the pages, the structured data and `llms.txt` |
 | `src/changelog.mjs` | Release notes in Chinese |
 | `src/parts.mjs` | Header, footer and page metadata |
