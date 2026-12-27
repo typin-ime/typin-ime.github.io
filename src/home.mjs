@@ -24,7 +24,7 @@ const also = [
 ];
 
 const body = `
-<section class="w hero"><div><h1>打字，<br>不該這麼累。</h1><div class="get">${download()}<small class="need">免費，適用 Windows 11</small></div><p class="ver">${site.version}<a href="./changelog/">更新日誌</a></p></div>
+<section class="w hero"><div><h1>打字，<br>不該這麼累。</h1><div class="get">${download()}<small class="need">免費的注音輸入法，<span class="nb">適用 Windows 11</span></small></div><p class="ver">${site.version}<a href="./changelog/">更新日誌</a></p></div>
 ${chat('週末要幹嘛', '4', from('阿哲', '昨天去吃燒肉 超爽', '22:14') + mine('不糾', '22:14') + from('阿哲', '糾什麼', '22:15') + mine('不揪！！', '22:15') + from('小夏', '我也有去欸', '22:16') + mine('別片', '22:16') + from('小夏', '有片啊 要看嗎', '22:16'))}</section>
 
 <section class="w sec"><h2>主題詞庫，要哪包開哪包</h2><p class="sub">裝好就能用，也能匯入自己的。</p><div class="tri">
@@ -62,12 +62,12 @@ ${app('新郵件', `<div class="txt">您好，包裹請寄到<br><span class="se
 
 export const home = page({
   path: '',
-  title: 'Typin 注音｜免費、離線的 Windows 11 注音輸入法',
+  title: 'Typin｜免費、離線的 Windows 11 注音輸入法',
   description: '免費、開放原始碼的 Windows 11 注音輸入法，看整句話選字，打字不連網。內建動漫、台灣地名與流行語詞庫，還有表情符號、快速片語、鄰鍵容錯與中英混打。',
   data: [{
     '@type': 'SoftwareApplication',
-    name: 'Typin 注音',
-    alternateName: ['Typin', 'Typin 注音輸入法'],
+    name: 'Typin',
+    alternateName: 'Typin 注音輸入法',
     description: '免費、開放原始碼、離線運作的 Windows 11 注音輸入法，為台灣的繁體中文設計。',
     url: `${site.url}/`,
     image: `${site.url}/img/og.png`,
@@ -83,6 +83,6 @@ export const home = page({
     license: `${site.repo}/blob/main/LICENSE-MIT`,
     sameAs: [site.repo],
     featureList: ['整句選字', '離線運作', '主題詞庫（動漫與遊戲、台灣地名與路名、流行語）', '表情符號與顏文字', '快速片語', '可檢視與刪除的學習紀錄', '鄰鍵容錯', '重新選字', ...also.slice(0, 1).map((x) => x[0]), '中英混打', '匯入其他注音輸入法的使用者詞庫'],
-  }, { '@type': 'WebSite', name: 'Typin 注音', alternateName: 'Typin', url: `${site.url}/`, inLanguage: 'zh-Hant-TW' }],
+  }, { '@type': 'WebSite', name: 'Typin', alternateName: 'Typin 注音輸入法', url: `${site.url}/`, inLanguage: 'zh-Hant-TW' }],
   body,
 });

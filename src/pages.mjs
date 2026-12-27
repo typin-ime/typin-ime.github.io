@@ -18,7 +18,7 @@ const pictures = {
   keep: drawn('瀏覽器的下載清單，選單裡選「保留」', `<div class="os dlist"><b>下載</b><div class="file">${face}<span>${setup}<small>這個檔案不常下載</small></span><i>⋯</i></div><div class="os drop"><span>刪除</span><span class="hit">保留</span></div></div>`),
   smart: drawn('「Windows 已保護您的電腦」，先按「其他資訊」，再按「仍要執行」', `<div class="os blue"><b>Windows 已保護<br>您的電腦</b><u class="hit">其他資訊</u><em><s>不要執行</s></em></div><div class="os blue"><b>Windows 已保護<br>您的電腦</b><small>發行者：不明</small><em><s class="hit">仍要執行</s><s>不要執行</s></em></div>`),
   uac: drawn('使用者帳戶控制，按「是」', `<div class="os uac"><header>使用者帳戶控制<b>您要允許這個應用程式<br>變更您的裝置嗎？</b></header><div class="file">${face}<span>${setup}<small>發行者：不明</small></span></div><em><s class="hit">是</s><s>否</s></em></div>`),
-  pick: drawn('按 Win 和空白鍵，在清單裡選「Typin 注音」', `<div class="caps2"><kbd>Win</kbd><kbd>空白鍵</kbd></div><div class="os langs"><span>微軟注音</span><span class="hit">Typin 注音</span></div>`),
+  pick: drawn('按 Win 和空白鍵，在清單裡選「Typin」', `<div class="caps2"><kbd>Win</kbd><kbd>空白鍵</kbd></div><div class="os langs"><span>微軟注音</span><span class="hit">Typin</span></div>`),
 };
 
 // 詞庫的內容來自 typin-data，用 tools/update-packs.mjs 更新。
@@ -68,13 +68,13 @@ ${group('送出以後', [[k('Win', '/'), '選起來，重新選字']], `<div cla
 </section>
 <section id="settings"><h2>設定</h2><p>在開始功能表找「Typin 設定」。</p><picture><source media="(max-width:640px)" srcset="../img/settings-phone.webp" width="400" height="600">${img('settings', 1000, 640, 'Typin 設定的「輸入」頁', 'full')}</picture></section>
 <div class="pair"><section id="update"><h2>更新</h2><p>下載新的安裝檔再裝一次，你的詞和設定都會留著。已經開著的程式要關掉重開，才會用到新版。</p></section>
-<section id="remove"><h2>移除</h2><p>到「設定」›「應用程式」›「已安裝的應用程式」，找到「Typin 注音」，按「解除安裝」。</p><p>你的詞和設定會留在 <code>%APPDATA%\\Typin</code>，不要了就把那個資料夾刪掉。</p></section></div>`),
+<section id="remove"><h2>移除</h2><p>到「設定」›「應用程式」›「已安裝的應用程式」，找到「Typin」，按「解除安裝」。</p><p>你的詞和設定會留在 <code>%APPDATA%\\Typin</code>，不要了就把那個資料夾刪掉。</p></section></div>`),
 });
 
 export const faqPage = page({
   path: 'faq/',
   title: '常見問題：選字不準、隱私、安裝警告｜Typin 注音輸入法',
-  description: '注音輸入法一直選錯字怎麼辦？打的字會不會被傳出去？Windows 11 安裝時跳出警告正常嗎？Typin 注音的常見問題與目前的限制。',
+  description: '注音輸入法一直選錯字怎麼辦？打的字會不會被傳出去？Windows 11 安裝時跳出警告正常嗎？Typin 的常見問題與目前的限制。',
   data: [{ '@type': 'FAQPage', inLanguage: 'zh-Hant-TW', mainEntity: faq.flatMap((g) => g.items).map((x) => ({ '@type': 'Question', name: x.q, url: `${site.url}/faq/#${x.id}`, acceptedAnswer: { '@type': 'Answer', text: plain(x.a) } })) }],
   body: shell('常見問題', faq.map((g) => [g.id, g.group]), faq.map((g) => `<section id="${g.id}"><h2>${g.group}</h2>${details(g.items)}</section>`).join('\n')),
 });
@@ -87,9 +87,9 @@ export const changelog = page({
   body: `<div class="w log"><h1>更新日誌</h1>${releases.map((r) => `<section class="rel"><div><h2>${r.version}</h2>${r.date ? `<time datetime="${r.date}">${day(r.date)}</time>` : '<p class="soon">即將推出</p>'}${r.url ? `<a href="${r.url}">到 GitHub 下載</a>` : ''}</div><div>${r.groups.map(([t, items]) => `<h3>${t}</h3><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`).join('')}</div></section>`).join('')}</div>`,
 });
 
-export const notFound = page({ path: '404.html', title: '找不到這一頁｜Typin 注音', description: '這個網址沒有內容。', body: `<div class="w doc"><h1>找不到這一頁</h1><p><a href="${site.url}/">回首頁</a></p></div>` }).replaceAll('="../', `="${site.url}/`).replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">');
+export const notFound = page({ path: '404.html', title: '找不到這一頁｜Typin', description: '這個網址沒有內容。', body: `<div class="w doc"><h1>找不到這一頁</h1><p><a href="${site.url}/">回首頁</a></p></div>` }).replaceAll('="../', `="${site.url}/`).replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">');
 
-export const llms = `# Typin 注音 (Typin Zhuyin)
+export const llms = `# Typin
 
 > Free, open-source Zhuyin (Bopomofo, 注音) input method for Windows 11, made for Traditional Chinese as used in Taiwan. It chooses characters from the whole sentence with a small model that runs on the user's computer. Typing never uses the network.
 

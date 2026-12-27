@@ -28,14 +28,14 @@ export function page({ path, title, description, body, data = [] }) {
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:site_name" content="Typin 注音">
+<meta property="og:site_name" content="Typin">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${site.url}/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Typin 注音：打字，不該這麼累。">
+<meta property="og:image:alt" content="Typin：打字，不該這麼累。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
@@ -48,11 +48,11 @@ ${data.map((d) => `<script type="application/ld+json">${JSON.stringify({ '@conte
 </head>
 <body>
 <a class="skip" href="#main">跳到內容</a>
-<header class="w top"><a class="brand" href="${root}">${logo}Typin 注音</a><nav class="wide" aria-label="主要選單">${nav}</nav><button class="menu" type="button" popovertarget="menu" aria-label="選單"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg></button><nav id="menu" popover aria-label="選單">${nav}</nav></header>
+<header class="w top"><a class="brand" href="${root}">${logo}Typin</a><nav class="wide" aria-label="主要選單">${nav}</nav><button class="menu" type="button" popovertarget="menu" aria-label="選單"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg></button><nav id="menu" popover aria-label="選單">${nav}</nav></header>
 <main id="main">
 ${body}
 </main>
-<footer class="w foot"><span>Typin 注音</span><a href="${site.repo}">原始碼</a><a href="${root}changelog/">更新日誌</a><a href="${site.repo}/blob/main/PRIVACY.zh-TW.md">隱私說明</a><a href="${site.repo}/issues">回報問題</a></footer>
+<footer class="w foot"><span>Typin</span><a href="${site.repo}">原始碼</a><a href="${root}changelog/">更新日誌</a><a href="${site.repo}/blob/main/PRIVACY.zh-TW.md">隱私說明</a><a href="${site.repo}/issues">回報問題</a></footer>
 </body>
 </html>
 `;

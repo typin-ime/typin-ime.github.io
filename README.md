@@ -1,6 +1,6 @@
 # Typin website
 
-The website of [Typin 注音](https://github.com/typin-ime/typin), a Zhuyin input method for Windows. Plain HTML, CSS and a little JavaScript: no framework, no packages, no trackers, and nothing loaded from other sites.
+The website of [Typin](https://github.com/typin-ime/typin), a Zhuyin input method for Windows. Plain HTML, CSS and a little JavaScript: no framework, no packages, no trackers, and nothing loaded from other sites.
 
 ## Build
 
