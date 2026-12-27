@@ -28,6 +28,18 @@ document.addEventListener('DOMContentLoaded', () => {
   addEventListener('hashchange', open);
   open();
 
+  // 目錄標出現在看到哪一段
+  const toc = [...document.querySelectorAll('.toc a')].map((a) => [a, document.getElementById(a.hash.slice(1))]);
+  if (toc.length) {
+    const mark = () => {
+      const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      const now = end ? toc.at(-1) : toc.findLast(([, s]) => s.getBoundingClientRect().top < innerHeight * 0.35) ?? toc[0];
+      for (const t of toc) t[0].classList.toggle('on', t === now);
+    };
+    addEventListener('scroll', mark, { passive: true });
+    mark();
+  }
+
   // 內容本來就看得到，捲到時才逐一彈出，只播一次
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   for (const [box, items, gap] of [['.ms', '.m', 320], ['.keys', 'i', 45], ['.tri', 'figure', 110], ['.spec', 'dd', 110]]) {
