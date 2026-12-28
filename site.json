@@ -1,9 +1,9 @@
 {
   "url": "https://typin-ime.github.io",
-  "version": "0.1.0 Beta",
-  "softwareVersion": "0.1.0-beta",
-  "download": "https://github.com/typin-ime/typin/releases/download/v0.1.0/TypinSetup-0.1.0.exe",
+  "version": "0.1.1 Beta",
+  "softwareVersion": "0.1.1-beta",
+  "download": "https://github.com/typin-ime/typin/releases/download/v0.1.1/TypinSetup-0.1.1.exe",
   "repo": "https://github.com/typin-ime/typin",
   "data": "https://github.com/typin-ime/typin-data",
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
 }
