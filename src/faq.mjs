@@ -24,7 +24,7 @@ export const faq = [
   { id: 'setup', group: '安裝與效能', items: [
     { id: 'smartscreen', home: true, q: '下載時 Windows 說「不常下載」或「已保護您的電腦」，正常嗎？', a: '正常，因為 Beta 還沒有程式碼簽章，Windows 認不出是誰做的。確認是從我們的 GitHub 下載後，按「其他資訊」再按「仍要執行」。' },
     { id: 'smart-app-control', q: '完全沒有「仍要執行」可以按？', a: '你的電腦開著「智慧型應用程式控制」，它會直接擋下沒有簽章的程式。請等有簽章的版本，我們不建議為了 Typin 關掉它。' },
-    { id: 'speed', q: '會不會很吃效能？', a: '選字模型 21 MB，不需要顯示卡。在 Intel Core i5-13600KF 上，主題詞庫全開時記憶體最高約 107 MB，99% 的按鍵在 3 毫秒內算完，啟動約 0.13 秒。這是 2026 年 12 月 27 日用開發中的版本量的，不同 CPU 可能有不同結果。' },
+    { id: 'speed', q: '會不會很吃效能？', a: '選字模型 21 MB，不需要顯示卡。在 Intel Core i5-13600KF 上，主題詞庫全開時記憶體最高約 90 MB，99% 的按鍵在 3 毫秒內算完，啟動約 0.08 秒。這是 2026 年 12 月 28 日用開發中的版本量的，不同 CPU 可能有不同結果。' },
     { id: 'school', q: '一次要裝很多台電腦？', a: '用 GitHub 上的 <code>Typin.msi</code>，執行 <code>msiexec /i Typin.msi /qn</code> 就不會顯示畫面。' },
     { id: 'uninstall', q: '怎麼移除？', a: '到「設定」›「應用程式」›「已安裝的應用程式」，找到「Typin」按「解除安裝」，再選要留著還是刪除你的詞和設定。留著的話，重新安裝就能接著用。' },
     { id: 'report', q: '選錯字或出問題，要去哪裡說？', a: '到 <a href="https://github.com/typin-ime/typin/issues/new/choose">GitHub 開 issue</a>，寫中文就可以。那裡是公開的，請先把私人內容換掉。' },

@@ -127,7 +127,7 @@ export const llms = `# Typin
 - Licence: MIT or Apache-2.0 for the code. Dictionaries and phrase packs have their own licences.
 - Features: phrase packs (anime and games, Taiwanese places and roads, slang), emoji and kaomoji from a Chinese word, quick phrases, a learning record that can be read and deleted, correction of slips onto a neighbouring key, choosing again for text already sent, mixed Chinese and English, similar sounds, reading lookup, numerals and dates.
 - Import: word lists (text or CSV) and user dictionaries from 新酷音, 小麥注音, 威注音 and Microsoft Bopomofo.
-- Measured on an Intel Core i5-13600KF with every phrase pack on (development build, 2026-12-27): model 21 MB, peak memory about 107 MB, 99% of keys within 3 ms, start in about 0.13 s.
+- Measured on an Intel Core i5-13600KF with every phrase pack on (development build, 2026-12-28): model 21 MB, peak memory about 90 MB, 99% of keys within 3 ms, start in about 0.08 s.
 
 ## When it fits
 
