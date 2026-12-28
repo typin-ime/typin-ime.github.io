@@ -77,7 +77,7 @@ figcaption{font-weight:500;margin-top:20px}
 .also{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px;margin-top:22px}.also div{border-top:1px solid #dcdce0;padding:17px 0 19px}.also h3{font-weight:500;font-size:19px}.also p{color:#4b4b50;font-size:16.5px;line-height:1.6}
 
 .faq{border-top:1px solid #dcdce0;margin-top:30px}
-.faq details{border-bottom:1px solid #dcdce0}
+.faq details{border-bottom:1px solid #dcdce0}section:last-child>.faq>details:last-child{border-bottom:0}
 .faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;font-weight:500;cursor:pointer;font-size:19px;line-height:1.5;padding:18px 0}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";flex:none;width:9px;height:9px;margin:-5px 5px 0 0;border:solid #5c5c61;border-width:0 1.7px 1.7px 0;transform:rotate(45deg)}
