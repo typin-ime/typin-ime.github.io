@@ -6,10 +6,10 @@ export const plain = (s) => s.replace(/<[^>]+>/g, '');
 
 const logo = '<svg width="28" height="28" viewBox="0 0 256 256" aria-hidden="true"><path fill="#ffc53d" d="M84 0H172C232 0 256 24 256 84V172C256 232 232 256 172 256H84C24 256 0 232 0 172V84C0 24 24 0 84 0Z"/><path fill="none" stroke="#2b2118" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" d="M48 124 80 96M176 96 208 124M98 142 128 170 158 142"/></svg>';
 const github = '<svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>';
-const windows = '<svg width="17" height="17" viewBox="0 0 17 17" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zM9 0h8v8H9zM0 9h8v8H0zM9 9h8v8H9z"/></svg>';
+const arrow = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v9M5 7.5l4 4 4-4M2.5 15.5h13"/></svg>';
 
 // 手機裝不了 Typin，改成把連結傳到電腦（site.js 換掉）。沒有 JavaScript 時是一般的下載連結。
-export const download = () => `<a class="dl" href="${site.download}">${windows}<span>下載 Windows 版</span></a>`;
+export const download = () => `<a class="dl" href="${site.download}">${arrow}<span>下載 Windows 版</span></a>`;
 
 const links = (root) => `<a href="${root}packs/">詞庫市集</a><a href="${root}guide/">使用說明</a><a href="${root}faq/">常見問題</a><a href="${root}changelog/">更新日誌</a><a class="gh" href="${site.repo}">${github}GitHub</a>`;
 const current = (html, root, path) => (path ? html.replace(`href="${root}${path}"`, `href="${root}${path}" aria-current="page"`) : html);

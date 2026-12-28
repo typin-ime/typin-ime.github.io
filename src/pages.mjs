@@ -26,7 +26,6 @@ const icon = {
   bin: line('M2.5 4h11M6.5 4V2.5h3V4M4 4l.7 9.5h6.6L12 4M6.7 6.5v4.5M9.3 6.5v4.5'),
   down: line('M4 6.5l4 4 4-4', 11),
   next: line('M6 3.5 10.5 8 6 12.5', 13),
-  windows: '<svg viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M1 1h6.5v6.5H1zM8.5 1H15v6.5H8.5zM1 8.5h6.5V15H1zM8.5 8.5H15V15H8.5z"/></svg>',
 };
 const shot = (name, alt, press = '') => demo(alt, `<div class="photo"><img src="../img/${name}.webp" width="780" height="500" alt="" loading="lazy" decoding="async">${press && `<i data-press="1" style="left:${press[0]}%;top:${press[1]}%"></i>`}</div>`);
 const warning = 'Microsoft Defender SmartScreen';
@@ -37,7 +36,7 @@ const pictures = {
   packs: shot('install-packs', '安裝畫面：選擇主題詞庫，按「安裝」', [94.6, 93.6]),
   uac: demo('使用者帳戶控制，按「是」', `<div class="os uac"><i class="x">${icon.x}</i><header>使用者帳戶控制<b>您是否要允許這個來自未知發行者的 App 變更您的裝置?</b></header><div><strong>${setup}</strong><p>發行者: 未知<br>檔案來源: 此電腦上的硬碟</p></div><em><s data-press="1">是</s><s class="no">否</s></em></div>`),
   done: shot('install-done', '安裝畫面：裝好了，按「重新啟動」', [79.2, 62.4]),
-  pick: demo('按 Win 和空白鍵，切到「Typin」', `<div class="os langs"><header>鍵盤配置<span data-press="1" data-key><kbd>${icon.windows}</kbd>+<kbd>空格鍵</kbd></span></header><div><i>ㄅ</i><p>繁體中文 (台灣)<small>微軟注音</small></p></div><div><i>${face(22)}</i><p>繁體中文 (台灣)<small>Typin</small></p></div><footer>更多鍵盤設定</footer></div>`),
+  pick: demo('按 Win 和空白鍵，切到「Typin」', `<div class="os langs"><header>鍵盤配置<span data-press="1" data-key><kbd>Win</kbd>+<kbd>空格鍵</kbd></span></header><div><i>ㄅ</i><p>繁體中文 (台灣)<small>微軟注音</small></p></div><div><i>${face(22)}</i><p>繁體中文 (台灣)<small>Typin</small></p></div><footer>更多鍵盤設定</footer></div>`),
   apps: demo('已安裝的應用程式，按「Typin」右邊的「⋯」，選「解除安裝」', `<div class="os apps"><b><span>應用程式</span><span>${icon.next}</span>已安裝的應用程式</b><div class="find">搜尋應用程式${icon.search}</div><div class="app">${face(30)}<p>Typin<small>${version}<i>|</i>The Typin contributors</small></p><div class="dots"><i data-press="1">${icon.more}</i><div class="list" data-from="1"><span class="off">修改</span><span data-press="2">解除安裝</span></div></div></div></div>`),
   remove: shot('remove', '移除畫面：留著我的詞和設定，或刪除我的詞和設定'),
 };
