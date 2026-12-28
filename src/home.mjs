@@ -3,9 +3,9 @@ import { faq } from './faq.mjs';
 
 const caps = '<svg class="caps" width="104" height="10" viewBox="0 0 104 10" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 5.5h10M47.500.5h9v9h-9zM94 0l10 10M104 0 94 10"/></svg>'.replace('47.500.5', '47.5 .5');
 const faces = { 阿哲: ['#527387', '哲'], 小夏: ['#a45c44', '夏'], 阿明: ['#6a754a', '明'] };
-const from = (name, text, time = '') => `<div class="m"><span class="av" style="background:${faces[name][0]}" aria-hidden="true">${faces[name][1]}</span><div><div class="n">${name}</div><span class="b">${text}</span></div>${time && `<time>${time}</time>`}</div>`;
+export const from = (name, text, time = '') => `<div class="m"><span class="av" style="background:${faces[name][0]}" aria-hidden="true">${faces[name][1]}</span><div><div class="n">${name}</div><span class="b">${text}</span></div>${time && `<time>${time}</time>`}</div>`;
 const mine = (text, time = '') => `<div class="m me"><span class="b">${text}</span>${time && `<time>已讀 3<br>${time}</time>`}</div>`;
-const chat = (title, count, body, box = '') => `<div class="win chat"><div class="hd">${title}${count ? `<span>${count}</span>` : ''}${caps}</div><div class="ms">${body}</div>${box}</div>`;
+export const chat = (title, count, body, box = '') => `<div class="win chat"><div class="hd">${title}${count ? `<span>${count}</span>` : ''}${caps}</div><div class="ms">${body}</div>${box}</div>`;
 const app = (title, body) => `<div class="win"><div class="bar">${title}${caps}</div>${body}</div>`;
 const shot = (name, w, h, alt) => `<img class="cand" src="./img/${name}.webp" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">`;
 // 開場對話裡的「不糾」「別片」是故意選錯的字。

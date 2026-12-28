@@ -15,7 +15,7 @@ const links = (root) => `<a href="${root}packs/">詞庫市集</a><a href="${root
 const current = (html, root, path) => (path ? html.replace(`href="${root}${path}"`, `href="${root}${path}" aria-current="page"`) : html);
 
 export function page({ path, title, description, body, data = [] }) {
-  const root = path ? '../' : './';
+  const root = '../'.repeat(path.split('/').length - 1) || './';
   const url = `${site.url}/${path}`;
   const nav = current(links(root), root, path);
   return `<!doctype html>
@@ -52,7 +52,7 @@ ${data.map((d) => `<script type="application/ld+json">${JSON.stringify({ '@conte
 <main id="main">
 ${body}
 </main>
-<footer class="w foot"><span>Typin</span><a href="${site.repo}">原始碼</a><a href="${root}changelog/">更新日誌</a><a href="${site.repo}/blob/main/PRIVACY.zh-TW.md">隱私說明</a><a href="${site.repo}/issues">回報問題</a></footer>
+<footer class="w foot"><span>Typin</span><a href="${root}learn/">教學</a><a href="${site.repo}">原始碼</a><a href="${root}changelog/">更新日誌</a><a href="${site.repo}/blob/main/PRIVACY.zh-TW.md">隱私說明</a><a href="${site.repo}/issues">回報問題</a></footer>
 </body>
 </html>
 `;
