@@ -1,6 +1,6 @@
 // 最新的放最上面。`date` 是 YYYY-MM-DD，還沒發布就寫 null。
 export const releases = [
-  { version: '0.1.0 Beta', date: null, url: null, groups: [
+  { version: '0.1.0 Beta', date: '2026-12-28', url: 'https://github.com/typin-ime/typin/releases/tag/v0.1.0', groups: [
     ['第一個公開版本', [
       '整句選字，模型在電腦裡執行',
       '主題詞庫：動漫與遊戲、台灣地名與路名、流行語，也能匯入自己的',
