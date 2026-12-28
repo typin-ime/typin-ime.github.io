@@ -5,10 +5,11 @@ import { dirname, join } from 'node:path';
 import { site } from './src/parts.mjs';
 import { home } from './src/home.mjs';
 import { packsPage, guide, faqPage, changelog, notFound, llms } from './src/pages.mjs';
+import { learnPages } from './src/learn.mjs';
 
 const here = import.meta.dirname;
 const out = join(here, 'dist');
-const pages = { '': home, 'packs/': packsPage, 'guide/': guide, 'faq/': faqPage, 'changelog/': changelog };
+const pages = { '': home, 'packs/': packsPage, 'guide/': guide, 'faq/': faqPage, ...learnPages, 'changelog/': changelog };
 const files = {
   ...Object.fromEntries(Object.entries(pages).map(([p, html]) => [`${p}index.html`, html])),
   '404.html': notFound,

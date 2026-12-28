@@ -3,9 +3,9 @@ import { site, page, download, details, plain, esc } from './parts.mjs';
 import { faq } from './faq.mjs';
 import { releases } from './changelog.mjs';
 
-const k = (...a) => a.map((x) => `<kbd>${x}</kbd>`).join(' ');
+export const k = (...a) => a.map((x) => `<kbd>${x}</kbd>`).join(' ');
 const shell = (title, toc, body) => `<div class="w doc"><h1>${title}</h1><nav class="toc" aria-label="這一頁">${toc.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav><div class="body">${body}</div></div>`;
-const step = (id, title, text, picture) => `<li id="${id}"><div class="say"><h3>${title}</h3><p>${text}</p></div>${picture}</li>`;
+export const step = (id, title, text, picture) => `<li id="${id}"><div class="say"><h3>${title}</h3><p>${text}</p></div>${picture}</li>`;
 const img = (name, w, h, alt, cls = '') => `<img class="${cls}" src="../img/${name}.webp" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">`;
 const rows = (list) => `<dl class="hot">${list.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
 const group = (title, list, picture) => `<div class="group"><div><h3>${title}</h3>${rows(list)}</div><div class="stage">${picture}</div></div>`;
@@ -17,7 +17,7 @@ const version = site.softwareVersion.split('-')[0];
 const setup = `TypinSetup-${version}.exe`;
 const face = (size) => `<svg viewBox="0 0 256 256" width="${size}" height="${size}"><rect width="256" height="256" rx="64" fill="#ffc53d"/><path fill="none" stroke="#2b2118" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" d="M48 124 80 96M176 96 208 124M98 142 128 170 158 142"/></svg>`;
 const line = (d, size = 15) => `<svg viewBox="0 0 16 16" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-const icon = {
+export const icon = {
   x: line('M3.5 3.5l9 9M12.5 3.5l-9 9'),
   more: '<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><circle cx="3" cy="8" r="1.1"/><circle cx="8" cy="8" r="1.1"/><circle cx="13" cy="8" r="1.1"/></svg>',
   folder: line('M2 4.5a1 1 0 0 1 1-1h3.2l1.5 1.7H13a1 1 0 0 1 1 1v5.3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z'),
@@ -29,6 +29,7 @@ const icon = {
 };
 const shot = (name, alt, press = '') => demo(alt, `<div class="photo"><img src="../img/${name}.webp" width="780" height="500" alt="" loading="lazy" decoding="async">${press && `<i data-press="1" style="left:${press[0]}%;top:${press[1]}%"></i>`}</div>`);
 const warning = 'Microsoft Defender SmartScreen';
+export const langs = `<div class="os langs"><header>鍵盤配置<span data-press="1" data-key><kbd>Win</kbd>+<kbd>空格鍵</kbd></span></header><div><i>ㄅ</i><p>繁體中文 (台灣)<small>微軟注音</small></p></div><div><i>${face(22)}</i><p>繁體中文 (台灣)<small>Typin</small></p></div><footer>更多鍵盤設定</footer></div>`;
 const pictures = {
   keep: demo('Edge 的下載清單，按「⋯」選「保留」，再按「刪除」旁的箭頭選「仍要保留」', `<div class="os edge"><div data-until="2"><header><b>下載</b>${icon.folder}${icon.search}${icon.more}</header><div class="row"><span>${icon.shield}</span><p>${setup} 不常下載。開啟前，請確定您信任 ${setup}。</p>${icon.bin}<div class="dots"><i data-press="1">${icon.more}</i><div class="list" data-from="1"><span>${icon.bin}刪除</span><span data-press="2"><i></i>保留</span></div></div></div></div>
 <div class="ask" data-from="2"><i class="x">${icon.x}</i><b>開啟之前，請確定您信任 ${setup}</b><p>${warning} 無法驗證此檔案是否安全，因為它不是常用下載項目。</p><em><s>取消</s><s class="del">刪除<i data-press="3">${icon.down}</i></s></em><div class="list" data-from="3"><span data-press="4">仍要保留</span></div></div></div>`),
@@ -36,7 +37,7 @@ const pictures = {
   packs: shot('install-packs', '安裝畫面：選擇主題詞庫，按「安裝」', [94.6, 93.6]),
   uac: demo('使用者帳戶控制，按「是」', `<div class="os uac"><i class="x">${icon.x}</i><header>使用者帳戶控制<b>您是否要允許這個來自未知發行者的 App 變更您的裝置?</b></header><div><strong>${setup}</strong><p>發行者: 未知<br>檔案來源: 此電腦上的硬碟</p></div><em><s data-press="1">是</s><s class="no">否</s></em></div>`),
   done: shot('install-done', '安裝畫面：裝好了，按「重新啟動」', [79.2, 62.4]),
-  pick: demo('按 Win 和空白鍵，切到「Typin」', `<div class="os langs"><header>鍵盤配置<span data-press="1" data-key><kbd>Win</kbd>+<kbd>空格鍵</kbd></span></header><div><i>ㄅ</i><p>繁體中文 (台灣)<small>微軟注音</small></p></div><div><i>${face(22)}</i><p>繁體中文 (台灣)<small>Typin</small></p></div><footer>更多鍵盤設定</footer></div>`),
+  pick: demo('按 Win 和空白鍵，切到「Typin」', langs),
   apps: demo('已安裝的應用程式，按「Typin」右邊的「⋯」，選「解除安裝」', `<div class="os apps"><b><span>應用程式</span><span>${icon.next}</span>已安裝的應用程式</b><div class="find">搜尋應用程式${icon.search}</div><div class="app">${face(30)}<p>Typin<small>${version}<i>|</i>The Typin contributors</small></p><div class="dots"><i data-press="1">${icon.more}</i><div class="list" data-from="1"><span class="off">修改</span><span data-press="2">解除安裝</span></div></div></div></div>`),
   remove: shot('remove', '移除畫面：留著我的詞和設定，或刪除我的詞和設定'),
 };
@@ -66,7 +67,7 @@ ${step('step-2', 'Windows 跳出警告', '按「其他資訊」，再按「仍�
 ${step('step-3', '選功能和主題詞庫', '不確定就直接按下一步，之後都能改。', pictures.packs)}
 ${step('step-4', '允許變更，按「是」', '輸入法要裝給整台電腦，所以需要系統管理員權限。', pictures.uac)}
 ${step('step-5', '重新啟動電腦', '先存好手邊的東西，再按「重新啟動」。', pictures.done)}
-${step('step-6', '切到 Typin，開始打字', `按 ${k('Win', '空白鍵')} 切換輸入法。`, pictures.pick)}
+${step('step-6', '切到 Typin，開始打字', `按 ${k('Win', '空白鍵')} 切換輸入法。<a href="../learn/windows-11-zhuyin/#switch">看切換和刪除的教學</a>`, pictures.pick)}
 </ol>
 <div class="faq"><details id="no-run"><summary>沒有「仍要執行」可以按</summary><p>你的電腦開著「智慧型應用程式控制」，它會擋下所有沒有簽章的程式。請等有簽章的版本，我們不建議為了 Typin 關掉它。</p></details>
 <details id="checksum"><summary>想確認檔案沒被改過</summary><p>GitHub 的每個版本都列出安裝檔的 SHA-256。在下載的資料夾開啟 PowerShell，算出來的要一樣：</p><pre tabindex="0"><code>Get-FileHash .\\TypinSetup-*.exe</code></pre></details></div></section>
@@ -111,7 +112,7 @@ export const changelog = page({
   body: `<div class="w log"><h1>更新日誌</h1>${releases.map((r) => `<section class="rel"><div><h2>${r.version}</h2>${r.date ? `<time datetime="${r.date}">${day(r.date)}</time>` : '<p class="soon">即將推出</p>'}${r.url ? `<a href="${r.url}">到 GitHub 下載</a>` : ''}</div><div>${r.groups.map(([t, items]) => `<h3>${t}</h3><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`).join('')}</div></section>`).join('')}</div>`,
 });
 
-export const notFound = page({ path: '404.html', title: '找不到這一頁｜Typin', description: '這個網址沒有內容。', body: `<div class="w doc"><h1>找不到這一頁</h1><p><a href="${site.url}/">回首頁</a></p></div>` }).replaceAll('="../', `="${site.url}/`).replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">');
+export const notFound = page({ path: '404.html', title: '找不到這一頁｜Typin', description: '這個網址沒有內容。', body: `<div class="w doc"><h1>找不到這一頁</h1><p><a href="${site.url}/">回首頁</a></p></div>` }).replaceAll('="./', `="${site.url}/`).replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">');
 
 export const llms = `# Typin
 
@@ -138,6 +139,7 @@ export const llms = `# Typin
 - [首頁](${site.url}/): features with examples
 - [詞庫市集](${site.url}/packs/): built-in phrase packs, and lists made by users to download
 - [使用說明](${site.url}/guide/): install, keys, update, remove
+- [教學](${site.url}/learn/): what to do when a Zhuyin input method picks wrong characters, and how to add, switch and remove Zhuyin input methods in Windows 11
 - [常見問題](${site.url}/faq/): character choice, privacy, warnings, limits
 - [更新日誌](${site.url}/changelog/): changes in each version
 - [Source code](${site.repo})
