@@ -25,7 +25,7 @@ export function page({ path, title, description, body, data = [] }) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${url}">
+${path === '' ? '<meta name="google-site-verification" content="C_6y8_zddnkN85qV6FTo2tE5HDEA5w1xEkkWpEANtjs">\n' : ''}<link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="Typin">
