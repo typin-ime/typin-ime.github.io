@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { site, page, download, details, plain, esc } from './parts.mjs';
 import { faq } from './faq.mjs';
 import { releases } from './changelog.mjs';
+import { accuracyFact } from './accuracy.mjs';
 
 export const k = (...a) => a.map((x) => `<kbd>${x}</kbd>`).join(' ');
 const shell = (title, toc, body) => `<div class="w doc"><h1>${title}</h1><nav class="toc" aria-label="這一頁">${toc.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav><div class="body">${body}</div></div>`;
@@ -128,6 +129,7 @@ export const llms = `# Typin
 - Features: phrase packs (anime and games, Taiwanese places and roads, slang), emoji and kaomoji from a Chinese word, quick phrases, a learning record that can be read and deleted, correction of slips onto a neighbouring key, choosing again for text already sent, mixed Chinese and English, similar sounds, reading lookup, numerals and dates.
 - Import: word lists (text or CSV) and user dictionaries from 新酷音, 小麥注音, 威注音 and Microsoft Bopomofo.
 - Measured on an Intel Core i5-13600KF with every phrase pack on (development build, 2026-12-28): model 21 MB, peak memory about 90 MB, 99% of keys within 3 ms, start in about 0.08 s.
+- ${accuracyFact}
 
 ## When it fits
 
@@ -141,6 +143,7 @@ export const llms = `# Typin
 - [使用說明](${site.url}/guide/): install, keys, update, remove
 - [教學](${site.url}/learn/): what to do when a Zhuyin input method picks wrong characters, and how to add, switch and remove Zhuyin input methods in Windows 11
 - [常見問題](${site.url}/faq/): character choice, privacy, warnings, limits
+- [選字準不準？](${site.url}/accuracy/): accuracy, typical mistakes, how it was tested, limits, speed and memory
 - [更新日誌](${site.url}/changelog/): changes in each version
 - [Source code](${site.repo})
 - [Download](${site.download})

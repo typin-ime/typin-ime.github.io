@@ -30,6 +30,7 @@ The address needs three things:
 | `src/home.mjs` | Home page |
 | `src/pages.mjs` | Pack page, guide, FAQ, changelog, 404 and `llms.txt` |
 | `src/packs.json`, `public/packs/` | Pack page: copied from [typin-data](https://github.com/typin-ime/typin-data), never edited here |
+| `src/accuracy.mjs` | Accuracy page. All its scores come from one run; replace them together |
 | `src/faq.mjs` | Questions and answers, used by the pages, the structured data and `llms.txt` |
 | `src/changelog.mjs` | Release notes in Chinese |
 | `src/parts.mjs` | Header, footer and page metadata |
