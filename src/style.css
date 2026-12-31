@@ -192,3 +192,8 @@ body{font-size:17px;line-height:1.7}h1{font-size:44px}h2{font-size:28px}
 }
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.86)}}
 @keyframes wig{0%{transform:rotate(-14deg) scale(1.12)}45%{transform:rotate(9deg)}100%{transform:none}}
+
+/* 選字準不準 */
+.prose .answer{font-size:26px;line-height:1.6;font-weight:700;color:#1d1d1f}
+.nums{width:100%;border-collapse:collapse;margin-top:26px;font-size:18px;line-height:1.5}.nums th,.nums td{padding:12px 0 12px 16px;border-bottom:1px solid #dcdce0;text-align:right;white-space:nowrap}.nums th:first-child{padding-left:0;text-align:left;font-weight:400;white-space:normal}.nums thead th{font-size:15px;font-weight:400;color:#5c5c61;padding-block:6px}.nums tbody .sum>:is(th:first-child,td){font-weight:700}
+@media(max-width:640px){.prose .answer{font-size:22px}.nums{font-size:16.5px}.nums th,.nums td{padding-left:10px}}

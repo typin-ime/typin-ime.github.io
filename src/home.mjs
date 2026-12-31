@@ -50,7 +50,7 @@ ${app('新郵件', `<div class="txt">您好，包裹請寄到<br><span class="se
 <div><div class="shot"><div class="pane"><span class="seg">這個 bug 我明天再修</span><br><span class="seg">記得帶 switch 來</span><br><span class="seg">今晚 deadline 救命</span></div></div><h2>中英混打</h2><p>不用一直按 <kbd>Shift</kbd>。</p></div>
 </section>
 
-<section class="w sec"><h2>整句選字的模型，<span class="nb">只有 21 MB</span></h2><dl class="spec"><div><dt>選字模型</dt><dd>21 MB</dd></div><div><dt>記憶體</dt><dd>約 90 MB</dd></div><div><dt>按一個鍵</dt><dd>3 毫秒內</dd></div><div><dt>啟動</dt><dd>0.08 秒</dd></div></dl><p class="note">不同 CPU 可能有不同結果。<a href="./faq/#speed">怎麼量的</a></p></section>
+<section class="w sec"><h2>整句選字的模型，<span class="nb">只有 21 MB</span></h2><dl class="spec"><div><dt>選字模型</dt><dd>21 MB</dd></div><div><dt>記憶體</dt><dd>約 90 MB</dd></div><div><dt>按一個鍵</dt><dd>3 毫秒內</dd></div><div><dt>啟動</dt><dd>0.08 秒</dd></div></dl><p class="note">不同 CPU 可能有不同結果。<a href="./accuracy/">怎麼量的</a></p></section>
 
 <section class="w sec"><h2>還有這些</h2><div class="also">${also.map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div></section>
 

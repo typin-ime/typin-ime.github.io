@@ -9,6 +9,7 @@ export const faq = [
     { id: 'coexist', home: true, q: '可以和微軟注音一起用嗎？', a: '可以，兩個都會留著。按 <kbd>Win</kbd>+<kbd>空白鍵</kbd> 切換。' },
   ] },
   { id: 'choosing', group: '選字', items: [
+    { id: 'accuracy', q: 'Typin 選字準不準？', a: '0.1.1 Beta 打 737 句新聞和藝文活動介紹，不選字，整句都對的有 657 句，89.1%。每家測的題目不同，不能跟別家公布的數字比。<a href="https://typin-ime.github.io/accuracy/">看哪些字會錯、怎麼測的</a>' },
     { id: 'wrong', q: '注音輸入法一直選錯字，怎麼辦？', a: '先打完整句再看，不要一個字一個字選，因為後面的字會幫前面的字決定。還是錯的話，按 <kbd>←</kbd> <kbd>→</kbd> 移到那個詞，按 <kbd>↓</kbd> 選對的字，Typin 會記住。一直跳出來的怪字，按 <kbd>Shift</kbd>+<kbd>Delete</kbd> 就不再優先選它。' },
     { id: 'names', q: '人名、店名打不出來怎麼辦？', a: '選對字以後按 <kbd>Ctrl</kbd>+<kbd>2</kbd> 到 <kbd>9</kbd>，把前面 2 到 9 個字存成自訂詞。詞很多時，在「Typin」的「詞庫」匯入文字檔或 CSV，注音會自動標好。' },
     { id: 'packs', q: '內建哪些主題詞庫？', a: '動漫與遊戲、台灣地名與路名、流行語。安裝時預設都打開，之後可以在「Typin」一包一包關掉。' },
